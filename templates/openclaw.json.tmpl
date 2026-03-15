@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.14",
+    "lastTouchedAt": "{{GENERATED_AT}}"
+  },
+  "models": {
+    "providers": {
+      "anthropic": {
+        "baseUrl": "https://api.anthropic.com",
+        "apiKey": "${ANTHROPIC_API_KEY}",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "claude-haiku-4-5-20251001",
+            "name": "Haiku",
+            "reasoning": false,
+            "input": ["text"],
+            "contextWindow": 200000,
+            "maxTokens": 64000,
+            "cost": {
+              "input": 0.001,
+              "output": 0.005,
+              "cacheRead": 0.0001,
+              "cacheWrite": 0.00125
+            }
+          },
+          {
+            "id": "claude-sonnet-4-6",
+            "name": "Sonnet",
+            "reasoning": false,
+            "input": ["text"],
+            "contextWindow": 1000000,
+            "maxTokens": 64000,
+            "cost": {
+              "input": 0.003,
+              "output": 0.015,
+              "cacheRead": 0.0003,
+              "cacheWrite": 0.00375
+            }
+          }
+        ]
+      },
+      "ollama": {
+        "baseUrl": "http://localhost:11434",
+        "apiKey": "ollama",
+        "api": "ollama",
+        "models": [
+          {
+            "id": "{{LOCAL_MODEL}}",
+            "name": "Local",
+            "reasoning": false,
+            "input": ["text"],
+            "contextWindow": 32768,
+            "maxTokens": 4096,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-haiku-4-5-20251001",
+        "fallbacks": [
+          "ollama/{{LOCAL_MODEL}}"
+        ]
+      },
+      "models": {
+        "anthropic/claude-haiku-4-5-20251001": {
+          "alias": "Haiku"
+        },
+        "anthropic/claude-sonnet-4-6": {
+          "alias": "Sonnet"
+        },
+        "ollama/{{LOCAL_MODEL}}": {
+          "alias": "Local"
+        }
+      },
+      "workspace": "{{WORKSPACE_PATH}}",
+      "contextTokens": 40000,
+      "bootstrapMaxChars": 8000,
+      "bootstrapTotalMaxChars": 30000,
+      "compaction": {
+        "mode": "safeguard",
+        "reserveTokensFloor": 15000
+      },
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "5m"
+      },
+      "memorySearch": {
+        "extraPaths": ["reference/", "content-pipeline/", "agents/"]
+      },
+      "heartbeat": {
+        "model": "ollama/{{LOCAL_MODEL}}"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "tools": {
+    "allow": ["read", "write", "exec"],
+    "web": {
+      "search": {
+        "enabled": true,
+        "apiKey": "${BRAVE_SEARCH_API_KEY}"
+      },
+      "fetch": {
+        "enabled": true
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": {{GATEWAY_PORT}},
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "{{GATEWAY_TOKEN}}"
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "memory-core": {
+        "enabled": true
+      }
+    }
+  }
+}

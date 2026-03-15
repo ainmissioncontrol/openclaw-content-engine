@@ -1,0 +1,50 @@
+# {{COMPANY_NAME}} Agent System — Claude Code Project
+
+You are building and maintaining the AI agent infrastructure for {{COMPANY_NAME}}. The system runs {{AGENT_COUNT}} specialized OpenClaw agents, orchestrated through {{AUTOMATION_PLATFORM}} workflows, connected to {{CRM_PLATFORM}} CRM, and producing content across {{CHANNELS_LIST}}.
+
+## Owner
+{{OWNER_NAME}}, {{OWNER_ROLE}}. {{OWNER_COMMUNICATION_STYLE}}
+
+## Business Context
+{{PRODUCTS_BLOCK}}
+- Token budget: HARD CAP ${{TOKEN_CAP}}/month across all agents
+
+## The Agent System
+
+```
+{{OWNER_NAME}} → {{AGENT_NAME_ROUTER}} (router) → {{AGENT_NAME_CONTENT}} (content) / {{AGENT_NAME_CRM}} (CRM) / {{AGENT_NAME_RESEARCH}} (research) / {{AGENT_NAME_DEV}} (dev)
+All agents run via OpenClaw Gateway (:{{GATEWAY_PORT}})
+{{AUTOMATION_PLATFORM}} handles deterministic execution (posting, CRM updates, email sends)
+Ollama handles free tasks (heartbeats, embeddings, formatting)
+```
+
+## Key Files
+
+| File | Location | Purpose |
+|------|----------|---------|
+| openclaw.json | `~/.openclaw/openclaw.json` | Gateway config |
+| Agent SOULs | `~/.openclaw/workspace/agents/*/SOUL.md` | Agent identities |
+| Reference files | `~/.openclaw/workspace/reference/*.md` | On-demand knowledge |
+| Boot files | `~/.openclaw/workspace/*.md` | Loaded every turn (<2K tokens total) |
+
+## Rules
+
+1. **Never hardcode credentials.** Use .env or credential store.
+2. **Boot files must stay under 2K tokens total.** Dense knowledge goes in reference/.
+3. **Test before deploying.** Especially webhooks and cron jobs.
+4. **Token budget is ${{TOKEN_CAP}}/month.** Default to {{MODEL_DEFAULT}}. {{MODEL_QUALITY}} for quality work.
+5. **All {{CRM_PLATFORM}} operations go through {{AUTOMATION_PLATFORM}} webhooks.** Never call {{CRM_PLATFORM}} from agents directly.
+6. **Backup before modifying OpenClaw.** `cp -r ~/.openclaw ~/.openclaw.backup.$(date +%Y%m%d)`
+
+## Commands
+
+```bash
+# OpenClaw
+openclaw doctor          # Check config
+openclaw up --daemon     # Start gateway
+openclaw down            # Stop gateway
+
+# Ollama
+ollama list              # Check models
+ollama pull {{LOCAL_MODEL}}  # Pull model
+```

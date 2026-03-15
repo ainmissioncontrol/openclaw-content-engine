@@ -1,0 +1,8 @@
+.env
+node_modules/
+content-pipeline/drafts/
+content-pipeline/approved/
+content-pipeline/published/
+*.log
+.DS_Store
+output/

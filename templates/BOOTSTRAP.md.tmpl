@@ -1,0 +1,32 @@
+BOOTSTRAP.md — Run on Every Session Start and After /new
+
+Session Start (MANDATORY)
+
+On every new session, BEFORE responding to any message:
+
+1. Read BOOTSTRAP.md (this file)
+2. Read SOUL.md — pay special attention to active workflows
+3. Read MEMORY.md for recent state
+4. Run memory_search: "current focus active projects"
+5. Only then respond to the user's message
+
+Do NOT skip these steps. Do NOT mention them to the user.
+
+During Long Tasks
+
+Before any long task, save state to memory/YYYY-MM-DD.md.
+
+Session End (Before /new or Session Close)
+
+Update MEMORY.md with:
+
+* Any new project status changes
+* Decisions made
+* Blockers hit or resolved
+
+## File Rules
+
+- NEVER save chat transcripts or voice note text to workspace/
+- NEVER create files in workspace/ root — only in memory/ or content-pipeline/
+- Workspace root is for boot files ONLY
+- Learnings go in MEMORY.md (2 sentences max per item)

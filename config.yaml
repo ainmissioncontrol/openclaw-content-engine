@@ -1,0 +1,174 @@
+# ============================================================
+# OPENCLAW AGENCY KIT — Company Configuration
+# ============================================================
+# Fill this out FIRST. The bootstrap script reads this file
+# and generates all agent SOULs, skills, reference files,
+# and adapter wiring for your specific company.
+#
+# After filling this out, run: bash scripts/bootstrap.sh
+# ============================================================
+
+# --- COMPANY IDENTITY ---
+company:
+  name: "Acme Capital"                    # Your company name
+  domain: "venture capital"               # Your industry/niche
+  tagline: "Helping founders raise smarter"  # One-line positioning
+  website: "https://acmecapital.com"
+
+# --- OWNER / PRIMARY USER ---
+owner:
+  name: "Jane Smith"
+  role: "CEO"
+  communication_style: "direct"           # direct | detailed | collaborative
+  # How the AI should talk to you:
+  #   direct = short answers, no fluff, action-oriented
+  #   detailed = explain reasoning, show options
+  #   collaborative = discuss tradeoffs, ask clarifying questions
+
+# --- PRODUCTS & OFFERS ---
+products:
+  - name: "VC Accelerator"
+    price: "$10K/yr"
+    description: "12-month program for first-time fund managers"
+    cta: "Book a strategy call"           # What you want readers to do
+    cta_url: "https://acmecapital.com/call"
+  - name: "Deal Flow Pro"
+    price: "$500/mo"
+    description: "Curated deal flow and investor matching"
+    cta: "Start free trial"
+    cta_url: "https://acmecapital.com/trial"
+
+# --- BRAND VOICE ---
+voice:
+  tone: "professional but approachable"   # How content sounds
+  personality: "knowledgeable insider who shares openly"
+  # Examples of phrases that sound like you:
+  examples:
+    - "Here's what actually works."
+    - "Most people get this wrong."
+    - "The data tells a different story."
+  # Things to NEVER say:
+  avoid:
+    - "I'd be happy to help"
+    - "Great question"
+    - "In today's fast-paced world"
+    - "Synergy"
+
+# --- CONTENT CONFIGURATION ---
+content:
+  # Topics your content covers (used for research + writing)
+  topics:
+    - "venture capital"
+    - "startup investing"
+    - "due diligence"
+    - "fundraising strategy"
+    - "LP relations"
+
+  # Your competitors (used for research + differentiation)
+  competitors:
+    - "First Round Capital"
+    - "Y Combinator"
+    - "Techstars"
+
+  # Keywords you want to rank for (SEO)
+  keywords:
+    - "how to raise venture capital"
+    - "startup fundraising guide"
+    - "investor relations best practices"
+
+  # Content cadence
+  cadence:
+    blogs_per_week: 3                     # 1-5
+    social_posts_per_day: 5               # 1-10
+    emails_per_week: 2                    # 0-7
+    research_briefs_per_day: 1            # 0-2
+
+  # Social channels (comment out channels you don't use)
+  channels:
+    - linkedin
+    - twitter
+    - facebook
+    # - instagram
+    # - youtube
+    # - tiktok
+
+# --- BACKEND STACK ---
+# Which platforms does your company use?
+# The bootstrap script wires up the correct adapter for each.
+backend:
+  # Content Management / Blog
+  # Options: wordpress | supabase | webflow | ghost | none
+  cms: wordpress
+  cms_config:
+    # WordPress example:
+    url: "https://acmecapital.com"
+    # username/password go in .env, not here
+    # Supabase example:
+    # project_id: "your-project-id"
+    # table: "blog_posts"
+
+  # CRM
+  # Options: ghl | hubspot | salesforce | none
+  crm: hubspot
+  crm_config:
+    # HubSpot example:
+    portal_id: "12345678"
+    # API key goes in .env
+    # GHL example:
+    # location_id: "your-location-id"
+
+  # Email
+  # Options: ghl-email | mailchimp | convertkit | none
+  email: mailchimp
+  email_config:
+    # Mailchimp example:
+    audience_id: "abc123def"
+    # API key goes in .env
+
+  # Hosting (where your site lives)
+  # Options: wordpress | netlify | vercel | cloudflare | none
+  hosting: wordpress
+
+  # Task management (for content pipeline tracking)
+  # Options: clickup | notion | linear | none
+  tasks: none
+
+  # Automation engine
+  # Options: n8n | zapier | make | none
+  automation: n8n
+  automation_config:
+    url: "http://localhost:5678"
+
+# --- MODEL & BUDGET ---
+budget:
+  token_cap_monthly: 400                  # USD per month, hard cap
+  default_model: haiku                    # haiku | sonnet
+  # Model routing (which model for which task):
+  models:
+    routing: haiku                        # Agent routing/coordination
+    content_drafts: sonnet                # Blog posts, emails
+    research: haiku                       # Research briefs
+    social_media: haiku                   # Social post generation
+    editing: haiku                        # Grammar, formatting
+    operations: local                     # File ops, heartbeats
+    flagship: sonnet                      # Owner-facing reports
+  # Local model (runs free on your machine via Ollama)
+  local_model: "llama3.2:3b"             # Must be installed via `ollama pull`
+
+# --- INFRASTRUCTURE ---
+infrastructure:
+  gateway_port: 18789
+  # Telegram bot (optional — comment out if not using)
+  # telegram:
+  #   bot_token: "${TELEGRAM_BOT_TOKEN}"  # Set in .env
+  #   allowed_users: []                   # Telegram user IDs
+
+# --- AGENT CUSTOMIZATION (optional) ---
+# Override default agent names if you want
+# agents:
+#   router: "Atlas"
+#   content: "Maven"
+#   crm: "Nexus"
+#   research: "Scout"
+#   dev: "Jessica"
+#   publisher: "Publisher"
